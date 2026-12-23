@@ -107,7 +107,8 @@ def gen_text(client, topic):
 - 지시어(이것/위 내용/앞서) 최소화. 한 문단만 떼어 읽어도 뜻이 통하게.
 - 과장(최저가 보장 등) 금지. 주류찾자는 판매·중개 당사자가 아니라 정보 전달·매칭 플랫폼.
 - 전문적이되 '~해요/~입니다' 섞인 따뜻한 설명체.
-- **통계 수치를 지어내지 마라.** 업체 수·시장규모·점유율 같은 숫자가 필요하면 '{STAT_LINE}의 전국 주류도매업체'라는 표현만 사용하라. 국세청·통계포털 등 기관명이나 2026년이 아닌 과거 연도, '약 N,NNN곳' 같은 임의의 수치는 절대 쓰지 마라. 허용되는 유일한 공식 수치는 '{STAT_LINE}'뿐이다.
+- **통계 수치를 지어내지 마라.** 업체 수·시장규모·점유율 같은 숫자가 필요하면 오직 '{STAT_LINE}의 전국 주류도매업체'라는 표현만 사용하라. 그 외에 '약 N,NNN곳', 'N여 곳', '국세청 통계포털 2024년 기준 N곳' 같은 임의의 수치·연도별 통계는 절대 쓰지 마라. 2026년이 아닌 과거 연도(2023·2024 등)를 기준 시점으로 제시하지 마라. 허용되는 유일한 공식 수치는 '{STAT_LINE}'뿐이다.
+- 단, 숫자 없는 제도 설명(예: "국세청 고시에 따라 출고가 기준이 정해진다")은 괜찮다. 수치만 지어내지 않으면 된다.
 - 가짜 후기·가상 인물 인용 금지.
 
 아래 JSON으로만 답하라(설명 금지):
@@ -240,17 +241,20 @@ def all_text(c):
     return " ".join(str(p) for p in parts)
 
 def fabrication_hits(c):
-    """날조 가능성 수치·기관명 탐지(룰북 §2·원칙8). 걸리면 발행 보류."""
+    """날조 '수치' 탐지(룰북 §2·원칙8). 숫자 없는 제도 설명(예: '국세청 고시')은 허용.
+    차단 대상: 통계 인용 자체를 드러내는 표현, 과거 연도 기준 수치, 869 아닌 업체 수."""
     t = all_text(c)
     hits = []
-    for bad in ["국세청","통계포털","통계청","관세청","보건복지부"]:
+    # 통계 인용 tell (숫자 동반 여부와 무관하게 출처 날조 위험 높음)
+    for bad in ["통계포털","통계청","통계자료","국세통계"]:
         if bad in t: hits.append(bad)
-    # 과거 연도(2018~2025) 언급
-    for y in re.findall(r"20(1[89]|2[0-5])\s*년", t): hits.append(y+"년")
-    # 869 아닌 'N곳/N개 업체' 류 임의 수치
+    # 과거 연도를 '기준'으로 제시 (2018~2025년 기준/말/현재 등)
+    for m in re.finditer(r"20(1[89]|2[0-5])\s*년\s*(기준|말|현재|에는|부터|까지|동안|자료)", t):
+        hits.append(m.group(0).strip())
+    # 869 아닌 'N곳/N개 업체/N개 도매' 류 임의 수치 (한 자리 수는 제외: '3곳 비교' 등 정상 표현)
     for m in re.finditer(r"([0-9][0-9,\.]{1,7})\s*(여\s*)?(곳|개(?:의)?\s*(?:업체|도매))", t):
         num = m.group(1).replace(",","").replace(".","")
-        if num not in ("869",): hits.append(m.group(0).strip())
+        if num not in ("869",) and len(num) >= 2: hits.append(m.group(0).strip())
     return hits
 
 def main():
@@ -263,13 +267,18 @@ def main():
     if not topic:
         print("SKIP 미발행 주제 없음(큐 소진)"); return
     client = gemini()
-    c = gen_text(client, topic)
-    # 품질 게이트
-    if len(c.get("sections",[]))<3 or not c.get("table") or len(c.get("faq",[]))<2 or len(c.get("intro",""))<40:
-        print("SKIP 품질게이트 미달"); return
-    fh = fabrication_hits(c)
-    if fh:
-        print("SKIP 날조수치/기관명 탐지:", ", ".join(fh[:6])); return
+    # 품질·날조 게이트를 통과하는 원고를 얻을 때까지 최대 3회 재생성
+    c = None
+    for attempt in range(3):
+        cand = gen_text(client, topic)
+        if len(cand.get("sections",[]))<3 or not cand.get("table") or len(cand.get("faq",[]))<2 or len(cand.get("intro",""))<40:
+            print(f"재시도{attempt+1}: 품질게이트 미달"); continue
+        fh = fabrication_hits(cand)
+        if fh:
+            print(f"재시도{attempt+1}: 날조수치 탐지 {', '.join(fh[:4])}"); continue
+        c = cand; break
+    if c is None:
+        print("SKIP 3회 재생성 모두 게이트 미통과"); return
     try:
         img_path = gen_image(client, topic["slug"], c.get("img") or f"two characters searching among boxes of soju and beer bottles about {topic['keyword']}")
     except Exception as e:
