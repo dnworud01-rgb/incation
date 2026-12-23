@@ -34,13 +34,10 @@ jobs:
         run: pip install --quiet google-genai Pillow
 
       - name: 글 생성
-        id: gen
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FORCE: ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '1' || '0' }}
-        run: |
-          python scripts/generate_post.py | tee result.txt
-          echo "result=$(cat result.txt)" >> "$GITHUB_OUTPUT"
+        run: python scripts/generate_post.py
 
       - name: 변경 커밋 및 푸시 (Vercel 자동 배포)
         run: |

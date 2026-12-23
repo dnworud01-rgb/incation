@@ -19,8 +19,9 @@ YM_KO = f"{TODAY.year}년 {TODAY.month}월"
 
 BRAND_LINE = "주류찾자는 식당·술집 사장님과 지역 주류도매업체를 연결하는 주류도매 견적 비교 플랫폼입니다."
 STAT_LINE = f"{YM_KO} 기준 전국 869곳"  # 출처: 주류찾자 /map
-TEXT_MODEL = os.environ.get("TEXT_MODEL", "gemini-2.5-flash")
+TEXT_MODEL = os.environ.get("TEXT_MODEL", "gemini-3.5-flash")
 IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gemini-3-pro-image-preview")
+IMAGE_MODELS = [IMAGE_MODEL, "gemini-3-pro-image", "gemini-3.1-flash-image", "gemini-2.5-flash-image"]
 
 # 대표글 주제큐 (동의어 통합 — 대표 1개씩). 발행 완료분은 로그로 제외.
 QUEUE = [
@@ -92,7 +93,7 @@ def gemini():
     from google import genai
     return genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-TEXT_MODELS = [TEXT_MODEL, "gemini-flash-latest", "gemini-2.0-flash"]
+TEXT_MODELS = [TEXT_MODEL, "gemini-3.8-flash", "gemini-flash-latest", "gemini-2.5-flash"]
 
 def gen_text(client, topic):
     prompt = f"""너는 '주류찾자'를 운영하는 ㈜인케이션의 블로그 에디터다. 식당·술집 사장님 대상 고품질 정보 글을 쓴다.
@@ -145,16 +146,20 @@ def gen_image(client, slug, scene):
       f"(a clear glass soju-cup character holding a golden magnifying glass, and a frothy beer-mug character). "
       f"Scene: {scene}. Clean off-white studio background, soft lighting, warm modern editorial 3D illustration, "
       f"keep the characters identical to the reference, absolutely no text or letters or numbers.")
-    r = client.models.generate_content(model=IMAGE_MODEL, contents=[prompt, ref],
-        config=types.GenerateContentConfig(response_modalities=["TEXT","IMAGE"],
-            image_config=types.ImageConfig(aspect_ratio="3:2", image_size="2K")))
-    for part in r.parts:
-        if getattr(part, "inline_data", None):
-            img = part.as_image()
-            out = BLOG / f"{slug}-hero.png"
-            img.save(out)
-            return f"/blog/{slug}-hero.png"
-    raise RuntimeError("이미지 생성 실패")
+    last = None
+    for m in IMAGE_MODELS:
+        try:
+            r = client.models.generate_content(model=m, contents=[prompt, ref],
+                config=types.GenerateContentConfig(response_modalities=["TEXT","IMAGE"],
+                    image_config=types.ImageConfig(aspect_ratio="3:2", image_size="2K")))
+            for part in r.parts:
+                if getattr(part, "inline_data", None):
+                    part.as_image().save(out)
+                    return f"/blog/{slug}-hero.png"
+            last = RuntimeError(f"{m}: 이미지 파트 없음")
+        except Exception as e:
+            last = e
+    raise RuntimeError(f"이미지 생성 실패: {last}")
 
 def esc(s): return html.escape(str(s or ""), quote=True)
 
@@ -278,4 +283,6 @@ if __name__ == "__main__":
         random.seed()
         main()
     except Exception as e:
-        print("ERROR", repr(e)); sys.exit(0)  # 실패해도 워크플로우는 성공(발행만 안 함)
+        # 예상치 못한 오류는 워크플로우를 '실패(빨강)'로 만들어 GitHub가 메일 알림 보내게 함.
+        # 정상 스킵(랜덤/주5회/큐소진)은 main()이 정상 반환하므로 여기 안 옴.
+        print("ERROR", repr(e)); sys.exit(1)
