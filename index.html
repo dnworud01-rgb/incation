@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>인케이션 — 소상공인 주류도매업체 비교 플랫폼 | ㈜인케이션</title>
+<meta name="description" content="인케이션(INCATION)은 소상공인이 주류도매업체를 쉽게 비교하도록 돕는 플랫폼 기업입니다. 주소만 입력하면 우리 지역 주류도매업체·주류납품업체 견적을 회원가입 없이 비교하는 주류찾자를 비롯해, 식자재찾자·장사하는사장 커뮤니티·주류발주시스템을 운영합니다. 같은 술도 가게마다 다른 납품 단가, 이제 주류도매업체를 편리하게 이용하세요.">
+<meta name="naver-site-verification" content="f38f542cd0b0dd3a8c1f5ab046516c4c9706f319" />
+<meta name="google-site-verification" content="505ipk9YeLr7oWb7n3KO_nXmBN1achrKlJCeazlJh5o" />
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:title" content="인케이션 — 소상공인 주류도매업체 비교 플랫폼">
+<meta property="og:description" content="소상공인이 주류도매업체를 쉽게 비교하는 플랫폼 기업. 주류찾자·식자재찾자·장사하는사장 커뮤니티·주류발주시스템 운영.">
+<style>
+  @font-face{font-family:'Pretendard';src:url('Pretendard.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  :root{
+    --ink:#1C1A1D; --ink-2:#5C5660; --mute:#9D96A0; --line:#EEEBF0; --paper:#FAF9FB; --bg:#fff;
+    --vio:#6C40E0;
+    --jcj:#F5A31A; --sjc:#17A86B; --comm:#E5484D;
+    --ease:cubic-bezier(.22,.7,.2,1); --fly:cubic-bezier(.16,.9,.28,1);
+    --maxw:1240px; --pad:clamp(22px,4vw,56px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.68;letter-spacing:-.015em;font-weight:450;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+  html{overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;padding:0 var(--pad)}   /* 전체 폭 — 중앙 여백 island 제거 */
+  .vio{color:var(--vio)}
+
+  .fly{opacity:0;transform:translateY(40px);transition:opacity 1.5s var(--ease),transform 1.7s var(--ease)}
+  .fly.r{transform:translateY(40px)}
+  .up{opacity:0;transform:translateY(34px);transition:opacity 1.4s var(--ease),transform 1.5s var(--ease)}
+  .up.in,.fly.in{opacity:1;transform:none}
+  .dl1{transition-delay:.18s}.dl2{transition-delay:.44s}.dl3{transition-delay:.7s}
+  @media (prefers-reduced-motion:reduce){.fly,.up{opacity:1!important;transform:none!important}}
+
+  .minibar{position:fixed;top:24px;left:var(--pad);z-index:60;opacity:0;transform:translateY(-8px);transition:.5s var(--ease);pointer-events:none}
+  .minibar.show{opacity:1;transform:none;pointer-events:auto}
+  .minibar img{height:22px;display:block}
+
+  /* HERO */
+  .hero{height:100svh;min-height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+  .hero-logo{display:flex;align-items:center;justify-content:center;height:clamp(66px,14vw,148px)}
+  .hero-logo img{height:100%;width:auto;display:block;transform-origin:center;animation:focusin 3s cubic-bezier(.19,1,.22,1) .2s both}
+  @keyframes focusin{0%{opacity:0;transform:scale(1.65);filter:blur(30px)}40%{opacity:1}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+  .scrollcue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);opacity:0;animation:fadein 1s ease 1.7s forwards}
+  .scrollcue .ch{width:22px;height:22px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);animation:bob 1.8s var(--ease) infinite}
+  @keyframes fadein{to{opacity:1}}
+  @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(5px,5px)}}
+
+  section.block{padding:clamp(100px,16vh,190px) 0;position:relative;overflow:hidden}
+  .display{font-weight:800;letter-spacing:-.04em;line-height:1.12;font-size:clamp(2.5rem,6.6vw,5.4rem);text-wrap:balance}
+  .oneline{white-space:nowrap;color:var(--ink-2);font-weight:450;margin-top:28px;font-size:1.4rem;line-height:1.5}
+  .oneline b{color:var(--ink);font-weight:700}
+  .left{text-align:left}.right{text-align:right}
+
+  /* 4P 서비스 — 스크롤 고정 + PC 화면 */
+  #services{position:relative;height:340vh}
+  .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column}
+  .pin-top{padding:26px var(--pad) 0;display:flex;align-items:center;justify-content:flex-end;gap:16px;flex:none}
+  .pin-top .ttl{font-size:clamp(.95rem,1.4vw,1.15rem);font-weight:700;color:var(--ink);letter-spacing:-.02em}
+  .dots{display:flex;gap:9px}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.35s var(--fly)}
+  .dots i.on{background:var(--c,#111);transform:scale(1.25);width:26px;border-radius:99px}
+  .stage{flex:1;position:relative;min-height:0}
+  .step{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(28px,5vw,80px);padding:8px var(--pad) 30px;opacity:0;visibility:hidden;transition:opacity .55s var(--ease),visibility .55s}
+  .step.rev{flex-direction:row-reverse}
+  .step.on{opacity:1;visibility:visible}
+  .pc{width:min(60vw,780px);border-radius:16px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(20,16,30,.42);border:1px solid var(--line);flex:none;background:#fff}
+  .pc .bar{height:40px;background:#F3F1F5;display:flex;align-items:center;gap:7px;padding:0 15px;border-bottom:1px solid var(--line)}
+  .pc .bar i{width:11px;height:11px;border-radius:50%}
+  .pc .bar i:nth-child(1){background:#FF5F57}.pc .bar i:nth-child(2){background:#FEBC2E}.pc .bar i:nth-child(3){background:#28C840}
+  .pc .bar .url{flex:1;margin-left:10px;height:24px;border-radius:7px;background:#fff;border:1px solid #E6E3EA;font-size:12px;color:#A7A2AD;display:flex;align-items:center;padding:0 12px}
+  .pc .shot{width:100%;display:block;aspect-ratio:1400/820;object-fit:cover;object-position:top}
+  .sdesc{max-width:400px;flex:1 1 320px}
+  .sdesc .lg{height:68px;width:auto;max-width:200px;object-fit:contain;display:block}
+  .step.rev .sdesc .lg{margin-left:auto}
+  .sdesc h3{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;letter-spacing:-.03em;margin-top:18px;color:var(--c)}
+  .sdesc p{color:var(--ink-2);font-size:clamp(1rem,1.25vw,1.16rem);line-height:1.85;margin-top:14px}
+  .sdesc .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:700;font-size:.98rem;color:var(--c)}
+  .step.rev .sdesc{text-align:right}.step.rev .sdesc .go{flex-direction:row-reverse}
+  @media (max-width:860px){
+    .step{flex-direction:column!important;gap:20px;text-align:center}
+    .step.rev .sdesc{text-align:center}.sdesc .lg,.step.rev .sdesc .lg{margin:0 auto}
+    .pc{width:92vw}.sdesc h3{font-size:1.6rem}.sdesc p{font-size:.95rem;margin-top:10px}
+    .pin-top .ttl{display:none}
+  }
+
+  /* 5·6 보조 */
+  .csr .pts{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:38px}
+  .csr .pts .p{font-size:clamp(1.3rem,3vw,2.1rem);font-weight:800;letter-spacing:-.03em}
+  .csr .pts .p:nth-child(1){color:var(--jcj)}.csr .pts .p:nth-child(3){color:var(--sjc)}.csr .pts .p:nth-child(5){color:var(--comm)}
+  .csr .pts .sep{color:var(--line);font-weight:300}
+  .road{margin-top:clamp(42px,6vh,70px);text-align:left}
+  .road .track{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--jcj),var(--comm),var(--vio))}
+  .road .stops{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+  .road .st .ph{font-size:13px;font-weight:800;color:var(--mute)}
+  .road .st h4{font-size:clamp(1.25rem,3vw,1.9rem);font-weight:800;letter-spacing:-.03em;margin-top:7px}
+  .road .st p{color:var(--ink-2);font-size:1rem;margin-top:8px;max-width:330px}
+  .road .st:nth-child(1) h4{color:var(--jcj)}.road .st:nth-child(2) h4{color:var(--comm)}.road .st:nth-child(3) h4{color:var(--vio)}
+  @media (max-width:760px){.road .stops{grid-template-columns:1fr;gap:24px}.right{text-align:left}}
+
+  /* 임직원 */
+  .team{background:var(--paper)}
+  .team .lead{color:var(--ink-2);font-size:clamp(1.05rem,1.5vw,1.3rem);margin-top:22px;max-width:620px;line-height:1.75}
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(44px,6vh,72px)}
+  .tcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 30px;display:flex;flex-direction:column}
+  .tcard .av{width:62px;height:62px;border-radius:19px;display:grid;place-items:center;font-size:27px;font-weight:800;color:#fff;letter-spacing:-.02em}
+  .tcard .role{margin-top:22px;font-size:13px;font-weight:700;color:var(--c);letter-spacing:.02em}
+  .tcard .nm{font-size:1.65rem;font-weight:800;letter-spacing:-.03em;margin-top:5px}
+  .tcard .nm span{font-size:.92rem;font-weight:600;color:var(--mute);margin-left:8px;letter-spacing:0}
+  .tcard .hl{font-size:1.12rem;font-weight:700;letter-spacing:-.02em;margin-top:18px;line-height:1.45;color:var(--ink)}
+  .tcard .ds{color:var(--ink-2);font-size:.96rem;line-height:1.75;margin-top:12px;flex:1}
+  .tcard .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+  .tcard .tags span{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);padding:5px 11px;border-radius:99px}
+  .tcard .q{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:.98rem;font-weight:600;color:var(--c)}
+  @media (max-width:860px){.team-grid{grid-template-columns:1fr}}
+
+  /* 소식·인사이트 */
+  .news-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .news-all{font-weight:700;color:var(--vio);font-size:1rem}
+  .news-all:hover{text-decoration:underline}
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(36px,6vh,58px)}
+  .ncard{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:transform .35s var(--fly),box-shadow .35s var(--fly),border-color .3s;display:flex;flex-direction:column}
+  .ncard:hover{transform:translateY(-7px);box-shadow:0 26px 56px -30px rgba(20,16,30,.28);border-color:#ddd6e4}
+  .ncard .th{aspect-ratio:16/10;background:var(--paper);overflow:hidden}
+  .ncard .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .ncard .bd{padding:20px 20px 22px}
+  .ncard .mt{font-size:12px;font-weight:700;color:var(--mute)}
+  .ncard .mt .c{color:var(--vio)}
+  .ncard h3{font-size:1.08rem;font-weight:800;letter-spacing:-.02em;line-height:1.42;margin-top:9px}
+  .news-empty{color:var(--mute);margin-top:30px}
+  @media (max-width:860px){.news-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.news-grid{grid-template-columns:1fr}}
+
+  footer{border-top:1px solid var(--line);padding:60px 0 46px;position:relative}
+  .f-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+  .f-brand .flogo{height:30px;display:block}
+  .f-brand p{color:var(--ink-2);font-size:.95rem;margin-top:14px;max-width:380px;line-height:1.7}
+  .f-sns{display:flex;gap:11px}
+  .f-sns a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s var(--ease);font-weight:800;font-size:15px}
+  .f-sns a:hover{transform:translateY(-3px);border-color:transparent;color:#fff}
+  .f-sns a svg{width:19px;height:19px}
+  .f-sns a.ig{color:#E4405F}.f-sns a.ig:hover{background:linear-gradient(45deg,#F9A837,#E1306C 45%,#8134AF)}
+  .f-sns a.yt{color:#FF0000}.f-sns a.yt:hover{background:#FF0000}
+  .f-sns a.nv{color:#03C75A}.f-sns a.nv:hover{background:#03C75A}
+  .f-sns a.kk{color:#3C1E1E}.f-sns a.kk:hover{background:#FEE500;color:#3C1E1E}
+  .f-legal{margin-top:32px;color:var(--mute);font-size:.86rem;line-height:1.85}
+  .f-legal b{color:var(--ink-2);font-weight:600}
+  .f-legal a:hover{color:var(--ink)}
+  .f-bottom{margin-top:24px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .f-bottom .copy{color:var(--mute);font-size:.82rem}
+  .family{position:relative}
+  .fam-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 18px;font-size:.9rem;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;transition:.2s var(--ease)}
+  .fam-btn:hover{border-color:var(--ink-2)}
+  .fam-btn .arr{transition:transform .25s var(--ease);font-size:.66rem;color:var(--mute)}
+  .family.open .fam-btn .arr{transform:rotate(180deg)}
+  .fam-list{position:absolute;right:0;bottom:calc(100% + 9px);min-width:260px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 54px -20px rgba(20,16,30,.32);padding:7px;margin:0;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s var(--ease);list-style:none;z-index:5;white-space:nowrap}
+  .family.open .fam-list{opacity:1;visibility:visible;transform:none}
+  .fam-list li+li{margin-top:2px}
+  .fam-list a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 14px;border-radius:10px;font-size:.95rem;font-weight:700;color:var(--ink);transition:.18s}
+  .fam-list a:hover{background:var(--paper);color:var(--vio)}
+  .fam-list a .l{display:flex;align-items:center;gap:11px}
+  .fam-list a .l img{width:26px;height:26px;object-fit:contain;border-radius:7px;flex:none}
+  .fam-list a .go{color:var(--mute);font-size:.8rem;font-weight:600}
+  @media (max-width:620px){.f-top{flex-direction:column}.f-bottom{flex-direction:column;align-items:flex-start}.fam-list{right:auto;left:0}}
+</style>
+</head>
+<body>
+
+<a class="minibar" id="minibar" href="#top"><img src="incation-logo.png" alt="인케이션"></a>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-logo"><img src="incation-logo.png" alt="인케이션"></div>
+  <div class="scrollcue"><span class="ch"></span></div>
+</section>
+
+<!-- 2P 그룹 (좌측) -->
+<section class="block left" id="group">
+  <div class="wrap">
+    <h2 class="display fly dl1">비교할 수 없던 시장을<br><span class="vio">비교할 수 있게!</span></h2>
+    <p class="oneline up dl2"><b>주식회사 인케이션</b>은 인터넷과 커뮤니케이션을 더한 이름이에요. 큰 회사만 알던 정보를 작은 가게도 나란히 비교할 수 있게, 소상공인 곁에서 돕는 플랫폼 그룹이랍니다.</p>
+  </div>
+</section>
+
+<!-- 3P 아이덴티티 (우측) -->
+<section class="block right" id="identity">
+  <div class="wrap">
+    <h2 class="display fly r dl1">우리는,<br>언제나 <span class="vio">소상공인</span>만 생각.</h2>
+    <p class="oneline up dl2">정보도 힘도 부족해 늘 손해 보던 작은 가게들. 가입도 비용도 없이, 더 좋은 조건으로 장사하실 수 있게 우리가 곁에서 거들고 있어요.</p>
+  </div>
+</section>
+
+<!-- 4P 서비스 : 스크롤 고정 + PC 화면 -->
+<section id="services">
+  <div class="pin">
+    <div class="pin-top">
+      <div class="dots" id="dots"><i class="on" style="--c:var(--jcj)"></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="step on" style="--c:var(--jcj)">
+        <div class="pc"><div class="bar"><i></i><i></i><i></i><span class="url">jurychatja.com</span></div><img class="shot" src="jcj-pc.png" alt="주류찾자 화면"></div>
+        <div class="sdesc">
+          <a href="https://www.jurychatja.com" target="_blank" rel="noopener"><img class="lg" src="svc-jcj.png" alt="주류찾자"></a>
+          <h3>주류찾자</h3>
+          <p>우리 가게에 맞는 주류 도매처, 이제 발품 안 팔아도 돼요. 주소만 남기면 우리 지역 도매사 세 곳이 단가를 들고 먼저 찾아와요. 가입도, 비용도 없이요.</p>
+          <a class="go" href="https://www.jurychatja.com" target="_blank" rel="noopener">jurychatja.com →</a>
+        </div>
+      </div>
+      <div class="step rev" style="--c:var(--sjc)">
+        <div class="pc"><div class="bar"><i></i><i></i><i></i><span class="url">sikjajaechatja.com</span></div><img class="shot" src="sjc-pc.png" alt="식자재찾자 화면"></div>
+        <div class="sdesc">
+          <a href="https://sikjajaechatja.com" target="_blank" rel="noopener"><img class="lg" src="svc-sjc.png" alt="식자재찾자"></a>
+          <h3>식자재찾자</h3>
+          <p>식자재도 똑같아요. 어디가 더 좋은 조건인지 몰라 헤매지 않게, 우리 동네 유통업체를 나란히 놓고 편하게 비교해 보세요.</p>
+          <a class="go" href="https://sikjajaechatja.com" target="_blank" rel="noopener">sikjajaechatja.com →</a>
+        </div>
+      </div>
+      <div class="step" style="--c:var(--comm)">
+        <div class="pc"><div class="bar"><i></i><i></i><i></i><span class="url">community.jurychatja.com</span></div><img class="shot" src="comm-pc.png" alt="장사하는사장 커뮤니티 화면"></div>
+        <div class="sdesc">
+          <a href="https://community.jurychatja.com" target="_blank" rel="noopener"><img class="lg" src="svc-comm.png" alt="장사하는사장 커뮤니티"></a>
+          <h3>장사하는사장 커뮤니티</h3>
+          <p>장사하다 생긴 고민, 혼자 끙끙 앓지 마세요. 먼저 겪어 본 사장님들의 진짜 이야기와 노하우가 여기 다 모여 있어요.</p>
+          <a class="go" href="https://community.jurychatja.com" target="_blank" rel="noopener">community.jurychatja.com →</a>
+        </div>
+      </div>
+      <div class="step rev" style="--c:var(--comm)">
+        <div class="pc"><div class="bar"><i></i><i></i><i></i><span class="url">주류발주시스템 · 사장님 전용</span></div><img class="shot" src="order-pc.png" alt="주류발주시스템 화면"></div>
+        <div class="sdesc">
+          <img class="lg" src="svc-order.png" alt="주류발주시스템">
+          <h3>주류발주시스템</h3>
+          <p>매일 하던 주류 발주, 이제 폰으로 톡톡. 주종이랑 수량만 체크하면 단골 도매사로 주문이 쏙 들어가요. 발주 이력까지 한눈에 챙겨 드려요.</p>
+          <span class="go">장사하는사장 · 사장님 전용</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5P 사회공헌 (좌측) -->
+<section class="block left csr" id="csr">
+  <div class="wrap">
+    <h2 class="display fly dl1">작은 가게가<br><span class="vio">공정하게</span> 경쟁하도록.</h2>
+    <p class="oneline up dl2">거창한 캠페인은 아니에요. 정보 격차를 줄이는 서비스 그 자체가, 작은 가게를 돕는 가장 확실한 방법이라고 믿거든요.</p>
+    <div class="pts">
+      <span class="p up dl1">정보 격차 해소</span><span class="sep up dl1">／</span>
+      <span class="p up dl2">지역 상생</span><span class="sep up dl2">／</span>
+      <span class="p up dl2">사장님 연대</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6P 앞으로의 길 (우측) -->
+<section class="block right" id="future">
+  <div class="wrap">
+    <h2 class="display fly r dl1">비교할 수 있는 시장을,<br><span class="vio">더 넓게.</span></h2>
+    <p class="oneline up dl2">주류로 시작했지만 멈추지 않아요. 식자재, 발주, 커뮤니티까지. 정보 비대칭이 남은 소상공인의 모든 자리를 하나씩 비교 가능한 시장으로 바꿔 갈게요.</p>
+    <div class="road">
+      <div class="track up dl1"></div>
+      <div class="stops">
+        <div class="st up dl1"><div class="ph">지금</div><h4>주류 견적 비교</h4><p>주류찾자로 전국 소상공인과 지역 도매업체를 잇고 있어요.</p></div>
+        <div class="st up dl2"><div class="ph">다음</div><h4>식자재·발주 확장</h4><p>식자재 비교와 매장 발주로 운영 전반을 연결해요.</p></div>
+        <div class="st up dl2"><div class="ph">앞으로</div><h4>소상공인 생태계</h4><p>정보 비대칭이 남은 모든 자리로 넓혀 가요.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 임직원 -->
+<section class="block team" id="team">
+  <div class="wrap">
+    <h2 class="display fly dl1">인케이션을 <span class="vio">만드는 사람들</span></h2>
+    <p class="lead up dl2">통신, 외식업, 주류 유통. 서로 다른 현장을 깊게 겪어 본 세 사람이 모여 소상공인의 문제를 풉니다.</p>
+    <div class="team-grid">
+      <div class="tcard up dl1" style="--c:var(--vio)">
+        <div class="av" style="background:var(--vio)">우</div>
+        <div class="role">공동창업자 · 대표이사</div>
+        <div class="nm">우재경<span>통신 인프라 15년+</span></div>
+        <div class="hl">한 번의 멈춤도 없는 서비스,<br>그게 기본값입니다.</div>
+        <div class="ds">전국 통신 인프라 현장을 15년간 지켜 왔습니다. 몇 분의 장애도 사고가 되는 환경에서 몸에 밴 ‘무중단 운영’ 원칙을, 언제 접속해도 끊기지 않는 플랫폼으로 그대로 옮겨 왔습니다. 경영 전반과 투자 유치, 서비스 안정성을 맡습니다.</div>
+        <div class="tags"><span>경영 총괄</span><span>투자 유치</span><span>서비스 안정성</span></div>
+        <div class="q">“무중단 운영이 이 사업의 기본기입니다.”</div>
+      </div>
+      <div class="tcard up dl2" style="--c:var(--comm)">
+        <div class="av" style="background:var(--comm)">권</div>
+        <div class="role">공동창업자 · 최고 고객 책임자</div>
+        <div class="nm">권혁진<span>외식업 운영 10년+</span></div>
+        <div class="hl">사장님의 고충은,<br>겪어 본 사람이 압니다.</div>
+        <div class="ds">10년간 프리미엄 이자카야와 오마카세를 직접 운영하고 매장을 늘려 왔습니다. 매달 주류를 발주하고 거래처와 단가를 두고 씨름하던 그 자리에, 지금의 사장님들이 서 있습니다. 그 경험으로 사장님 회원을 모으고 커뮤니티를 가꿉니다.</div>
+        <div class="tags"><span>회원 확보</span><span>커뮤니티 운영</span><span>고객 경험</span></div>
+        <div class="q">“사장님은, 같은 사장님을 믿습니다.”</div>
+      </div>
+      <div class="tcard up dl3" style="--c:var(--jcj)">
+        <div class="av" style="background:var(--jcj)">강</div>
+        <div class="role">공동창업자 · 최고 운영 책임자</div>
+        <div class="nm">강현창<span>하이네켄코리아 15년+</span></div>
+        <div class="hl">공급과 수요,<br>두 시장을 모두 걸어 봤습니다.</div>
+        <div class="ds">글로벌 주류기업 하이네켄코리아에서 15년, 영업 조직을 이끈 지점장이었습니다. 제조사·수입사에서 도매, 그리고 매장으로 이어지는 유통 구조를 안쪽에서 꿰뚫어 온 업계 내부자입니다. 도매 파트너 영업과 광고 제휴, 발주시스템 개발을 총괄합니다.</div>
+        <div class="tags"><span>파트너 영업</span><span>광고 제휴</span><span>발주시스템</span></div>
+        <div class="q">“두 매출원을 모두 아는, 업계 내부자입니다.”</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 소식 · 인사이트 (푸터 위) -->
+<section class="block left news" id="news">
+  <div class="wrap">
+    <div class="news-head">
+      <h2 class="display fly dl1">소식 · <span class="vio">인사이트</span></h2>
+      <a class="news-all up dl2" href="/blog">블로그 전체 보기 →</a>
+    </div>
+    <div class="news-grid" id="newsGrid"><div class="news-empty">소식을 불러오는 중…</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <img class="flogo" src="incation-logo.png" alt="인케이션">
+        <p>소상공인의 편에서, 비교할 수 없던 시장을 비교할 수 있게. 인케이션이 만드는 연결의 기술.</p>
+      </div>
+      <div class="f-sns">
+        <a class="ig" href="https://www.instagram.com/jurychatja/" target="_blank" rel="noopener" aria-label="인스타그램">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="yt" href="https://www.youtube.com/channel/UCrfFuJu_EvoX5tepVwxiFZQ" target="_blank" rel="noopener" aria-label="유튜브">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.4 12 31 31 0 0 0 23 7.5zM9.8 15.3V8.7l5.7 3.3z"/></svg>
+        </a>
+        <a class="nv" href="https://blog.naver.com/incationblog" target="_blank" rel="noopener" aria-label="네이버 블로그">N</a>
+        <a class="kk" href="http://pf.kakao.com/_xcjaiX" target="_blank" rel="noopener" aria-label="카카오톡 채널">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.8 6.7-.2.6-.7 2.5-.8 2.9-.1.4.1.4.3.3.2-.1 2.8-1.9 3.9-2.6.6.1 1.2.1 1.8.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="f-legal">
+      <b>주식회사 인케이션</b> · 대표이사 우재경 · 사업자등록번호 692-86-02378<br>
+      통신판매업신고번호 제 2023-서울광진-0734 호 · 서울특별시 광진구 동일로 416<br>
+      고객센터 <a href="tel:1800-1730">1800-1730</a> · <a href="mailto:info@jurychatja.com">info@jurychatja.com</a>
+    </div>
+    <div class="f-bottom">
+      <div class="copy">ⓒ 2026 주식회사 인케이션(INCATION). 모든 권리 보유.</div>
+      <div class="family" id="family">
+        <button class="fam-btn" id="famBtn" aria-expanded="false">패밀리 사이트 <span class="arr">▼</span></button>
+        <ul class="fam-list">
+          <li><a href="https://www.jurychatja.com" target="_blank" rel="noopener"><span class="l"><img src="svc-jcj.png" alt="">주류찾자</span><span class="go">바로가기 →</span></a></li>
+          <li><a href="https://sikjajaechatja.com" target="_blank" rel="noopener"><span class="l"><img src="svc-sjc.png" alt="">식자재찾자</span><span class="go">바로가기 →</span></a></li>
+          <li><a href="https://community.jurychatja.com" target="_blank" rel="noopener"><span class="l"><img src="svc-comm.png" alt="">장사하는사장 커뮤니티</span><span class="go">바로가기 →</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const mb=document.getElementById('minibar');
+  const onS=()=>mb.classList.toggle('show',window.scrollY>window.innerHeight*0.72);
+  onS();addEventListener('scroll',onS,{passive:true});
+
+  function fitOne(el){el.style.fontSize='1.4rem';let fs=1.4*16,g=0;while(el.scrollWidth>el.clientWidth+1&&fs>8&&g<400){fs-=0.5;el.style.fontSize=fs+'px';g++;}}
+  const ones=[...document.querySelectorAll('.oneline')];
+  const fitAll=()=>ones.forEach(fitOne);
+  fitAll();addEventListener('resize',fitAll);
+
+  const sec=document.getElementById('services');
+  const steps=[...document.querySelectorAll('#stage .step')];
+  const dots=[...document.querySelectorAll('#dots i')];
+  const colors=['var(--jcj)','var(--sjc)','var(--comm)','var(--comm)'];
+  function updPin(){
+    const total=sec.offsetHeight-window.innerHeight;
+    const scrolled=Math.min(Math.max(-sec.getBoundingClientRect().top,0),total);
+    const p=total>0?scrolled/total:0;
+    const N=steps.length;
+    const active=Math.min(N-1,Math.max(0,Math.floor(p*N+1e-6)));
+    steps.forEach((s,i)=>s.classList.toggle('on',i===active));   // 한 번에 하나만, 부드러운 페이드
+    dots.forEach((dd,i)=>{dd.classList.toggle('on',i===active);if(i===active)dd.style.setProperty('--c',colors[active]);});
+  }
+  addEventListener('scroll',updPin,{passive:true});addEventListener('resize',updPin);updPin();
+
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.fly,.up').forEach(el=>io.observe(el));
+
+  // 패밀리 사이트 드롭다운
+  const fam=document.getElementById('family'), famBtn=document.getElementById('famBtn');
+  famBtn.addEventListener('click',(e)=>{e.stopPropagation();const o=fam.classList.toggle('open');famBtn.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',(e)=>{if(!fam.contains(e.target))fam.classList.remove('open');});
+
+  // 소식·인사이트 최신 글(매니페스트)
+  const fmtDate=(d)=>{try{const[y,m,da]=d.split('-');return `${y}. ${m}. ${da}`;}catch(e){return d;}};
+  fetch('/posts.json',{cache:'no-store'}).then(r=>r.json()).then(posts=>{
+    const g=document.getElementById('newsGrid');
+    if(!posts||!posts.length){g.innerHTML='<div class="news-empty">첫 소식을 준비하고 있어요.</div>';return;}
+    g.innerHTML=posts.slice(0,3).map(p=>`
+      <a class="ncard" href="/blog/${p.slug}">
+        <div class="th">${p.cover?`<img src="${p.cover}" alt="">`:''}</div>
+        <div class="bd"><div class="mt"><span class="c">${p.category||'소식'}</span> · ${fmtDate(p.date)}</div><h3>${p.title}</h3></div>
+      </a>`).join('');
+  }).catch(()=>{document.getElementById('newsGrid').innerHTML='<div class="news-empty">소식을 불러오지 못했어요.</div>';});
+</script>
+</body>
+</html>
