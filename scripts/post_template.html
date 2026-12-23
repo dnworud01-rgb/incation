@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}} | 인케이션</title>
+<meta name="description" content="{{META}}">
+<link rel="canonical" href="{{URL}}">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{META}}">
+<meta property="og:image" content="{{IMG_ABS}}">
+<meta property="og:url" content="{{URL}}">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @font-face{font-family:'Pretendard';src:url('/Pretendard.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  :root{--ink:#1B1A1E;--ink-2:#403C44;--mute:#8E8995;--line:#ECEAF0;--paper:#FAF8FC;--vio:#6C40E0;--jcj:#F5A31A}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:'Pretendard',-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.86;letter-spacing:-.01em;font-size:18px;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px;width:100%}
+  header.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);z-index:10}
+  header.nav .logo img{height:20px;display:block}
+  header.nav a.back{font-size:.86rem;font-weight:700;color:var(--ink-2);text-decoration:none}
+  header.nav a.back:hover{color:var(--vio)}
+  article{padding:28px 0 56px}
+  .meta{display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700;color:var(--mute);margin-bottom:12px}
+  .meta .cat{color:var(--vio)}
+  h1{font-size:clamp(1.72rem,6vw,2.3rem);font-weight:800;letter-spacing:-.03em;line-height:1.32}
+  .hero{margin:22px 0 6px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+  .hero img{width:100%;display:block}
+  .summary{margin:26px 0 8px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+  .summary .k{font-size:.8rem;font-weight:800;color:var(--vio);letter-spacing:.02em;margin-bottom:8px}
+  .summary p{font-size:1.06rem;color:var(--ink);font-weight:500}
+  mark{background:linear-gradient(180deg,transparent 58%,#FFE39A 58%);padding:0 2px;color:inherit}
+  nav.toc{margin:22px 0 6px;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  nav.toc .k{font-size:.78rem;font-weight:800;color:var(--mute);margin-bottom:8px}
+  nav.toc a{display:block;padding:6px 0;font-size:.98rem;font-weight:600;color:var(--ink-2);text-decoration:none;border-top:1px solid var(--line)}
+  nav.toc a:first-of-type{border-top:0}
+  nav.toc a:hover{color:var(--vio)}
+  article h2{font-size:clamp(1.3rem,5vw,1.55rem);font-weight:800;letter-spacing:-.02em;margin:44px 0 4px;line-height:1.36;scroll-margin-top:72px}
+  article p{margin-top:14px;color:var(--ink-2);font-size:1.06rem}
+  article p.answer{color:var(--ink);font-weight:700;font-size:1.1rem;margin-top:10px}
+  article p b{color:var(--ink);font-weight:700}
+  table{width:100%;border-collapse:collapse;margin:24px 0;font-size:.98rem}
+  table th{background:var(--paper);text-align:left;font-weight:800;padding:12px 14px;border:1px solid var(--line);color:var(--ink)}
+  table td{padding:12px 14px;border:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+  blockquote{margin:30px 0;padding:0 0 0 20px;border-left:4px solid var(--vio);font-size:1.16rem;font-weight:700;color:var(--ink);line-height:1.55;letter-spacing:-.02em}
+  .cta{margin-top:40px;border-radius:20px;padding:28px 24px;text-align:center;background:linear-gradient(160deg,#1B2440,#2A3760);color:#fff}
+  .cta .brand{font-size:.92rem;color:#C9D0E4;font-weight:500;line-height:1.6}
+  .cta h3{font-size:1.2rem;font-weight:800;margin-top:12px}
+  .cta a{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:14px 28px;border-radius:999px;background:var(--jcj);color:#241a05;font-weight:800;text-decoration:none}
+  .faq{margin-top:40px}
+  .faq h2{margin-bottom:6px}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  details summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;font-weight:800;font-size:1.04rem;position:relative}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";position:absolute;right:2px;top:14px;font-size:1.4rem;color:var(--vio);font-weight:700}
+  details[open] summary::after{content:"−"}
+  details .a{padding:0 0 18px;color:var(--ink-2);font-size:1.02rem}
+  .related{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
+  .related .t{font-size:1.06rem;font-weight:800;margin-bottom:10px}
+  .related a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:700;font-size:1rem}
+  .related a:first-of-type{border-top:0}
+  .related a .go{color:var(--mute);font-weight:600;font-size:.86rem;white-space:nowrap}
+  footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mute);font-size:.82rem;text-align:center;margin-top:22px}
+  @media (min-width:721px){body{font-size:19px}article p{font-size:1.1rem}}
+</style>
+<script type="application/ld+json">{{ART_LD}}</script>
+<script type="application/ld+json">{{FAQ_LD}}</script>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="/"><img src="/incation-logo.png" alt="인케이션"></a>
+  <a class="back" href="/blog">← 목록</a>
+</header>
+
+<article class="wrap">
+  <div class="meta"><span class="cat">가이드</span><span>·</span><span>{{DATE_KO}}</span><span>·</span><span>약 4분</span></div>
+  <h1>{{TITLE}}</h1>
+
+  <figure class="hero"><img src="{{IMG}}" alt="{{ALT}}" width="1200" height="800"></figure>
+
+  <div class="summary">
+    <div class="k">결론부터</div>
+    <p>{{INTRO}} <mark>{{STAT}}</mark>의 주류도매업체를 지역별로 비교할 수 있습니다.</p>
+  </div>
+
+  <nav class="toc"><div class="k">이 글의 목차</div>{{TOC}}</nav>
+{{SECTIONS}}
+
+  <table>{{THEAD}}{{ROWS}}</table>
+
+  <blockquote>{{QUOTE}}</blockquote>
+
+  <div class="cta">
+    <div class="brand">{{BRAND}}</div>
+    <h3>우리 지역 주류도매업체, 무료로 비교해 보세요</h3>
+    <a href="https://www.jurychatja.com" target="_blank" rel="noopener">주류찾자에서 견적 비교 →</a>
+  </div>
+
+  <section class="faq" id="faq">
+    <h2>자주 묻는 질문</h2>
+    {{FAQS}}
+  </section>
+
+  <div class="related">
+    <div class="t">함께 보면 좋은 글</div>
+    <a href="/blog/how-to-find-liquor-wholesaler">주류도매업체는 어떻게 찾나요? 꼭 확인할 5가지<span class="go">읽기 →</span></a>
+    <a href="/blog">인케이션 인사이트 전체 보기<span class="go">목록 →</span></a>
+  </div>
+</article>
+
+<footer>ⓒ 2026 주식회사 인케이션. 모든 권리 보유. · 주류찾자는 주류 판매·중개 당사자가 아닌 정보 비교 플랫폼입니다.</footer>
+</body>
+</html>

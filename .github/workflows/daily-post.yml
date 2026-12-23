@@ -1,0 +1,50 @@
+name: 인케이션 인사이트 자동발행
+
+on:
+  schedule:
+    # 06:13 KST (= 21:13 UTC 전날). 매일 깨어나되 스크립트가 주5회·랜덤으로 실제 발행 여부 결정.
+    - cron: '13 21 * * *'
+  workflow_dispatch:   # 수동 실행(테스트용)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-post
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@v4
+
+      - name: 파이썬 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 의존성 설치
+        run: pip install --quiet google-genai Pillow
+
+      - name: 글 생성
+        id: gen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/generate_post.py | tee result.txt
+          echo "result=$(cat result.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: 변경 커밋 및 푸시 (Vercel 자동 배포)
+        run: |
+          if [ -n "$(git status --porcelain blog posts.json sitemap.xml)" ]; then
+            git config user.name "incation-bot"
+            git config user.email "info@jurychatja.com"
+            git add blog posts.json sitemap.xml
+            git commit -m "auto: 인사이트 자동발행 $(date -u +%Y-%m-%d)"
+            git push
+            echo "::notice::발행 완료 — Vercel 자동 배포 트리거됨"
+          else
+            echo "::notice::오늘은 발행 없음 (스킵/변경 없음)"
+          fi
