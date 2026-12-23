@@ -1,5 +1,13 @@
 [
   {
+    "slug": "change-liquor-supplier",
+    "title": "거래 중인 주류도매상 변경, 과연 가능할까요? 사장님이 꼭 알아야 할 절차와 주의사항",
+    "date": "2026-12-23",
+    "category": "가이드",
+    "excerpt": "주류도매상 변경은 식당·술집 사장님의 정당한 권리입니다. 계약 조건 점검부터 대여금 정산, 기존 거래처를 제외한 비교 견적 받는 팁까지 주류도매업체 교체의 모든 과정을 설명해 드려요.",
+    "cover": "/blog/change-liquor-supplier-hero.png"
+  },
+  {
     "slug": "liquor-wholesale-price-differ",
     "title": "같은 술인데 왜 가게마다 납품가가 다를까요? 주류도매가격 비교 기준",
     "date": "2026-12-23",
