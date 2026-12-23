@@ -143,10 +143,17 @@ def gen_image(client, slug, scene):
     from google.genai import types
     from PIL import Image
     ref = Image.open(ROOT / "scripts" / "char-ref.png")
-    prompt = (f"Use the two cute 3D clay-render characters from the reference image exactly as they are "
-      f"(a clear glass soju-cup character holding a golden magnifying glass, and a frothy beer-mug character). "
-      f"Scene: {scene}. Clean off-white studio background, soft lighting, warm modern editorial 3D illustration, "
-      f"keep the characters identical to the reference, absolutely no text or letters or numbers.")
+    # 브랜드 일관 스타일 고정(how-to 히어로와 동일): 순백 스튜디오 배경 + 소주/맥주병 박스 소품만.
+    # 실사 창고·선반·실제 사람 금지. Gemini가 준 scene은 소품 힌트로만 참고.
+    prompt = (
+      "Cute 3D clay-render illustration in a clean minimal brand style. "
+      "Keep the two characters from the reference image EXACTLY as they are, identical shape and face: "
+      "a clear glass soju-cup character holding a golden-rimmed magnifying glass, and a frothy golden beer-mug character. "
+      "They have small cute arms and legs and stand together with friendly happy expressions. "
+      "Around them, a few open cardboard boxes filled with green soju bottles and brown beer bottles as simple props. "
+      "Background: pure seamless off-white (#FAF8FC) studio backdrop, soft even studio lighting, subtle soft shadow on the floor. "
+      "STRICTLY NO realistic warehouse, NO shelves or racks, NO real human people, NO photographic room, NO text or letters or numbers. "
+      "Consistent warm editorial 3D render, same look as a clean product hero shot.")
     last = None
     for m in IMAGE_MODELS:
         try:
