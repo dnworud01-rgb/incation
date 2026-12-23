@@ -222,12 +222,12 @@ def update_manifest(topic, c, img_path):
     posts.insert(0, {"slug":topic["slug"],"title":g(c,"title",default=topic["title"]),"date":TODAY_STR,
                      "category":topic["cat"],"excerpt":g(c,"excerpt","meta","intro",default=topic["title"]),"cover":img_path})
     (BLOG/"posts.json").write_text(json.dumps(posts, ensure_ascii=False, indent=2), encoding="utf-8")
-    # 사이트맵(이미지 포함)
-    urls = ['  <url><loc>%s/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>'%SITE,
-            '  <url><loc>%s/blog</loc><changefreq>daily</changefreq><priority>0.8</priority></url>'%SITE]
+    # 사이트맵(이미지+lastmod 포함)
+    urls = [f'  <url><loc>{SITE}/</loc><lastmod>{TODAY_STR}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>',
+            f'  <url><loc>{SITE}/blog</loc><lastmod>{TODAY_STR}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>']
     for p in posts:
         iu = SITE+p["cover"]
-        urls.append(f'  <url><loc>{SITE}/blog/{p["slug"]}</loc><changefreq>monthly</changefreq><priority>0.7</priority>'
+        urls.append(f'  <url><loc>{SITE}/blog/{p["slug"]}</loc><lastmod>{p.get("date",TODAY_STR)}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>'
                     f'<image:image><image:loc>{esc(iu)}</image:loc><image:title>{esc(p["title"])}</image:title></image:image></url>')
     sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
