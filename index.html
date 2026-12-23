@@ -401,7 +401,7 @@
     if(!posts||!posts.length){g.innerHTML='<div class="news-empty">첫 소식을 준비하고 있어요.</div>';return;}
     g.innerHTML=posts.slice(0,3).map(p=>`
       <a class="ncard" href="/blog/${p.slug}">
-        <div class="th">${p.cover?`<img src="${p.cover}" alt="">`:''}</div>
+        <div class="th">${p.cover?`<img src="${p.cover}" alt="${p.title}" loading="lazy">`:''}</div>
         <div class="bd"><div class="mt"><span class="c">${p.category||'소식'}</span> · ${fmtDate(p.date)}</div><h3>${p.title}</h3></div>
       </a>`).join('');
   }).catch(()=>{document.getElementById('newsGrid').innerHTML='<div class="news-empty">소식을 불러오지 못했어요.</div>';});

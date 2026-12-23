@@ -73,7 +73,7 @@
     if(!posts.length){g.innerHTML='<div class="empty">아직 등록된 글이 없어요.</div>';return;}
     g.innerHTML=posts.map(p=>`
       <a class="card" href="/blog/${p.slug}">
-        <div class="thumb">${p.cover?`<img src="${p.cover}" alt="">`:''}</div>
+        <div class="thumb">${p.cover?`<img src="${p.cover}" alt="${p.title}" loading="lazy">`:''}</div>
         <div class="body">
           <div class="meta"><span class="cat">${p.category||'소식'}</span><span>·</span><span>${fmt(p.date)}</span></div>
           <h2>${p.title}</h2>
