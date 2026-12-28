@@ -121,7 +121,7 @@ def gen_text(client, topic):
  "table": {{"head":["확인 항목","이것만은 꼭 체크"],"rows":[["항목","설명"],["항목","설명"]]}},
  "faq": [{{"q":"자주 묻는 질문","a":"결론 먼저, 이어서 근거·예외 2~3문장"}}],
  "quote": "핵심을 찌르는 한 줄 인용",
- "img": "이미지 장면 묘사(영문, 주류 박스·소주/맥주 관련, 텍스트 없음)"
+ "img": "이 글만의 히어로 장면을 영문 1~2문장으로. 소주잔·맥주잔 마스코트가 '이 글 주제에 맞는 구체적 행동'을 하는 서로 다른 장면(예: 저울로 비교, 돋보기로 박스 살펴보기, 개업 카운터에서 첫 발주 받기, 금화로 가격 비교 등). 글마다 포즈·소품·구도가 달라야 함. 텍스트·숫자·실제 사람·실사 창고 금지."
 }}
 sections 3~4개, faq 3개, table rows 4~5개로."""
     from google.genai import types
@@ -143,17 +143,22 @@ def gen_image(client, slug, scene):
     from google.genai import types
     from PIL import Image
     ref = Image.open(ROOT / "scripts" / "char-ref.png")
-    # 브랜드 일관 스타일 고정(how-to 히어로와 동일): 순백 스튜디오 배경 + 소주/맥주병 박스 소품만.
-    # 실사 창고·선반·실제 사람 금지. Gemini가 준 scene은 소품 힌트로만 참고.
-    prompt = (
-      "Cute 3D clay-render illustration in a clean minimal brand style. "
-      "Keep the two characters from the reference image EXACTLY as they are, identical shape and face: "
-      "a clear glass soju-cup character holding a golden-rimmed magnifying glass, and a frothy golden beer-mug character. "
-      "They have small cute arms and legs and stand together with friendly happy expressions. "
-      "Around them, a few open cardboard boxes filled with green soju bottles and brown beer bottles as simple props. "
-      "Background: pure seamless off-white (#FAF8FC) studio backdrop, soft even studio lighting, subtle soft shadow on the floor. "
-      "STRICTLY NO realistic warehouse, NO shelves or racks, NO real human people, NO photographic room, NO text or letters or numbers. "
-      "Consistent warm editorial 3D render, same look as a clean product hero shot.")
+    # 브랜드 일관(마스코트+3D클레이+순백 스튜디오)은 유지하되, 글마다 scene을 반영해 '서로 다른' 포즈·소품·구도로 뽑는다.
+    # (예전엔 scene을 안 쓰고 고정 프롬프트라 전 글 이미지가 똑같았음 → scene을 본문에 삽입.)
+    # 실사 창고·선반·실제 사람·텍스트/숫자 금지.
+    base = (
+      "Cute 3D clay-render illustration, clean minimal editorial brand style. "
+      "Feature the two brand mascot characters from the reference image: "
+      "a clear glass soju-cup character holding a golden-rimmed magnifying glass, "
+      "and a frothy golden beer-mug character with a handle. "
+      "Keep their character design, proportions, colors and friendly happy faces consistent with the reference, "
+      "but give them a clearly NEW pose and composition for this specific scene. "
+      "Background: pure seamless off-white (#FAF8FC) studio backdrop, soft even studio lighting, subtle soft floor shadow. "
+      "STRICTLY NO realistic warehouse, NO shelves or racks, NO real human people, NO photographic room, "
+      "NO text, letters, numbers or price tags anywhere. Warm consistent 3D clay render, clean product-hero look. ")
+    scene_line = (f"Scene for this article: {scene}. "
+      "Compose it with distinctive props and layout so it looks clearly different from other articles.")
+    prompt = base + scene_line
     last = None
     for m in IMAGE_MODELS:
         try:
@@ -287,7 +292,8 @@ def main():
     if c is None:
         print("SKIP 3회 재생성 모두 게이트 미통과"); return
     try:
-        img_path = gen_image(client, topic["slug"], c.get("img") or f"two characters searching among boxes of soju and beer bottles about {topic['keyword']}")
+        fallback_scene = f"the mascots act out '{topic['angle']}' (keyword: {topic['keyword']}) with distinctive props relevant to that topic"
+        img_path = gen_image(client, topic["slug"], c.get("img") or fallback_scene)
     except Exception as e:
         print("SKIP 이미지 실패:", e); return
     (BLOG/f"{topic['slug']}.html").write_text(build_html(topic, c, img_path), encoding="utf-8")
